@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.demo.log</groupId>
+        <artifactId>java-demo-log</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>log4j2-demo</artifactId>
+    <name>log4j2-demo</name>
+    <description>SLF4J + Log4j2: AsyncLogger, JsonTemplateLayout, ThreadContext/MDC</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.demo.log</groupId>
+            <artifactId>log-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <!-- SLF4J 2.x 绑定 Log4j2 的官方桥接实现 -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+        </dependency>
+        <!-- JsonTemplateLayout 位于独立构件，不在 log4j-core 内 -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-layout-template-json</artifactId>
+        </dependency>
+        <!-- AsyncLogger 的底层无锁队列（LMAX Disruptor） -->
+        <dependency>
+            <groupId>com.lmax</groupId>
+            <artifactId>disruptor</artifactId>
+            <version>3.4.4</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

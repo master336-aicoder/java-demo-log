@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- 测试配置：同步写文件、immediateFlush，便于断言，不受异步刷盘影响 -->
+    <property name="TEST_DIR" value="target/test-logs"/>
+
+    <appender name="PATTERN_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${TEST_DIR}/logback-pattern.log</file>
+        <append>false</append>
+        <immediateFlush>true</immediateFlush>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [%X{traceId:-}] %logger{36} - %msg%n%ex{full}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <appender name="JSON_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${TEST_DIR}/logback-structured.json</file>
+        <append>false</append>
+        <immediateFlush>true</immediateFlush>
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <includeMdc>true</includeMdc>
+            <customFields>{"service":"logback-test","env":"test"}</customFields>
+        </encoder>
+    </appender>
+
+    <root level="DEBUG">
+        <appender-ref ref="PATTERN_FILE"/>
+        <appender-ref ref="JSON_FILE"/>
+    </root>
+</configuration>

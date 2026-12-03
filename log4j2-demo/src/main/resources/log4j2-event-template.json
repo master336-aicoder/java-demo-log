@@ -1,0 +1,11 @@
+{
+  "@timestamp": {"$resolver": "timestamp"},
+  "level": {"$resolver": "level", "field": "name"},
+  "logger": {"$resolver": "logger", "field": "name"},
+  "thread": {"$resolver": "thread", "field": "name"},
+  "message": {"$resolver": "message"},
+  "traceId": {"$resolver": "mdc", "key": "traceId", "stringified": true},
+  "userId": {"$resolver": "mdc", "key": "userId", "stringified": true},
+  "service": "log4j2-demo",
+  "exception": {"$resolver": "exception", "field": "message", "stringified": true}
+}

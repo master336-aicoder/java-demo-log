@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="LOG_DIR">${sys:log.dir:-target/logs}</Property>
+        <Property name="PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] [%X{traceId}] %c{1.} - %msg%n%throwable</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${PATTERN}" charset="UTF-8"/>
+        </Console>
+
+        <RollingFile name="RollingFile"
+                     fileName="${LOG_DIR}/log4j2-app.log"
+                     filePattern="${LOG_DIR}/log4j2-app.%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${PATTERN}" charset="UTF-8"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1"/>
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="7"/>
+        </RollingFile>
+
+        <!-- JsonTemplateLayout：零依赖 Jackson、基于事件模板，性能优于 JsonLayout -->
+        <File name="JsonFile" fileName="${LOG_DIR}/log4j2-structured.json" immediateFlush="true">
+            <JsonTemplateLayout eventTemplateUri="classpath:log4j2-event-template.json"/>
+        </File>
+
+        <!-- Async 包装 Appender：与 AsyncLogger 不同，这里是 Appender 级异步 -->
+        <Async name="AsyncFile" bufferSize="1024">
+            <AppenderRef ref="RollingFile"/>
+        </Async>
+    </Appenders>
+
+    <Loggers>
+        <!-- 业务包使用 AsyncLogger：disruptor 环形队列，日志调用几乎无锁 -->
+        <AsyncLogger name="com.demo.log" level="debug" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="AsyncFile"/>
+            <AppenderRef ref="JsonFile"/>
+        </AsyncLogger>
+
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="RollingFile"/>
+            <AppenderRef ref="JsonFile"/>
+        </Root>
+    </Loggers>
+</Configuration>
